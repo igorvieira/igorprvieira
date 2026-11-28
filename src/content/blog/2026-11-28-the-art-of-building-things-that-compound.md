@@ -310,4 +310,4 @@ Build things that make everything you build next more valuable.
 
 ---
 
-*Originally published on [X](https://x.com/igorprvieira/status/2126558239118463085).*
+*Originally published on [X](https://x.com/igorprvieira/status/2126561702229557255).*
