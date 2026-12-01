@@ -177,6 +177,7 @@ ul {
 
 .social-links a {
   display: inline-flex;
+  color: inherit;
 }
 
 .projects {
