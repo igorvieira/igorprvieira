@@ -168,8 +168,15 @@ ul {
 
 .social-links {
   display: flex;
+  flex-flow: row wrap;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links a {
+  display: inline-flex;
 }
 
 .projects {
