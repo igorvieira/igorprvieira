@@ -1,0 +1,52 @@
+---
+import ThemeIcon from "./ThemeIcon.astro";
+
+interface Props {
+  page?: "home" | "writing";
+}
+
+const { page = "home" } = Astro.props;
+---
+
+<header class:list={["clean-header", page === "writing" && "clean-header--writing"]}>
+  {page === "writing" && <a class="back-link" href="/">← igor vieira</a>}
+  <ThemeIcon />
+</header>
+
+<style>
+  .clean-header {
+    position: relative;
+    height: 0;
+  }
+
+  .clean-header--writing {
+    height: auto;
+    margin-bottom: 28px;
+  }
+
+  .back-link {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .back-link:hover {
+    color: var(--foreground);
+  }
+
+  :global(#themeToggle) {
+    position: absolute;
+    top: -56px;
+    right: 0;
+  }
+
+  @media (max-width: 480px) {
+    .clean-header--writing {
+      margin-bottom: 24px;
+    }
+
+    :global(#themeToggle) {
+      top: -42px;
+      right: 0;
+    }
+  }
+</style>

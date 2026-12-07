@@ -1,0 +1,45 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="clean-footer">
+  <span>© {year} Igor Vieira</span>
+  <nav aria-label="Social links">
+    <a href="https://github.com/igorvieira" target="_blank" rel="noopener noreferrer">github</a>
+    <a href="https://www.linkedin.com/in/igor-vieira-6b05a185/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://x.com/igorprvieira" target="_blank" rel="noopener noreferrer">x</a>
+    <a href="/rss.xml">rss</a>
+  </nav>
+</footer>
+
+<style>
+  .clean-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 72px;
+    font-size: 13px;
+  }
+
+  .clean-footer span,
+  .clean-footer nav a {
+    color: var(--muted);
+  }
+
+  .clean-footer span {
+    margin-right: auto;
+  }
+
+  .clean-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  @media (max-width: 480px) {
+    .clean-footer span {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,14 +1,15 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import BuyMeACoffe from "../components/BuyMeACoffe.astro";
-import BitcoinWallet from "../components/BitcoinWallet.astro";
-import { Github, Youtube, Linkedin, X} from "iconoir-react";
-import { SITE_URL, AUTHOR_NAME, AUTHOR_PROFILES } from "../consts";
+import CleanFooter from "../components/CleanFooter.astro";
+import CleanHeader from "../components/CleanHeader.astro";
+import { AUTHOR_NAME, AUTHOR_PROFILES, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../consts";
+import { getCollection } from "astro:content";
 
-// Ties the site to the author's profiles and expertise so search engines and LLMs attribute the posts
+const posts = (await getCollection("blog"))
+  .filter((post) => !/^\[pt-BR\]/i.test(post.data.title))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 8);
+
 const person = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -37,66 +38,68 @@ const person = {
   },
 };
 
+const projects = [
+  {
+    name: "looktme",
+    href: "https://www.looktme.com",
+    description: "Infrastructure for building your brand, one post at a time",
+  },
+  {
+    name: "Solo",
+    href: "https://github.com/sreq-inc/solo",
+    description: "HTTP Client using Rust/Vite",
+  },
+  {
+    name: "Maverick",
+    href: "https://github.com/igorvieira/maverick",
+    description: "My personal harness",
+  },
+];
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <Header title={SITE_TITLE} />
-    <main>
-      <h1>Hey! 🍋</h1>
-      <p>
-        My name is Igor Vieira, and I'm a Software Developer from Brazil. This is where I share my thoughts, craft my projects, and write about my experiences.
+    <main class="clean-page">
+      <CleanHeader />
+      <h1>Igor Vieira</h1>
+      <p class="intro">
+        I’m Igor Vieira, a software developer from Brazil. This is where I share my thoughts, craft my projects, and write about what I learn along the way.
       </p>
 
-      <h2>social networks</h2>
-      <ul class="social-links">
-        <li>
-          <a href="https://github.com/igorvieira" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><Github /></a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/channel/UCZ1cXK9h6_uZt14Jf3gNziQ" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><Youtube /></a>
-        </li>
-        <li>
-          <a href="https://x.com/igorprvieira" target="_blank" rel="noopener" aria-label="X" title="X"><X /></a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/igor-vieira-6b05a185/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a>
-        </li>
-      </ul>
-
-      <section class="projects">
-        <h2>projects</h2>
-        <ul class="content-list">
-          <li>
-            <a class="project-link" href="https://www.looktme.com" target="_blank">looktme</a>: Infrastructure for building your brand, one post at a time
-          </li>
-           <li>
-            <a class="project-link" href="https://github.com/sreq-inc/solo" target="_blank">Solo</a>: HTTP Client using Rust/Vite 
-                      </li>
-          <li>
-            <a class="project-link" href="https://github.com/igorvieira/maverick" target="_blank">Maverick</a>: My personal harness 
-          </li>
-                     <!-- <li>  -->
-           <!--   <a class="project-link" href="">Leetcode</a>: A collection of my solutions to LeetCode problems, written in Javascript.   -->
-           <!-- </li>  -->
-        </ul> 
+      <section aria-labelledby="writing-heading">
+        <h2 id="writing-heading">writing</h2>
+        <ul class="post-list">
+          {posts.map((post) => {
+            const date = post.data.pubDate.toISOString().slice(0, 10);
+            return (
+              <li>
+                <time datetime={date}>{date}</time>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              </li>
+            );
+          })}
+        </ul>
+        <a class="all-writing" href="/blog/">all writing →</a>
       </section>
-      
-      <p>
-        If you want to support me, consider buying me a coffee or donating to my
-        Bitcoin Wallet.
-      </p>
 
-      <section class="donation">
-        <BitcoinWallet />
-        <BuyMeACoffe />
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">projects</h2>
+        <ul class="project-list">
+          {projects.map((project) => (
+            <li>
+              <a class="project-name" href={project.href} target="_blank" rel="noopener noreferrer">{project.name}</a>
+              <span>{project.description}</span>
+            </li>
+          ))}
+        </ul>
       </section>
+
+      <CleanFooter />
     </main>
-    <Footer />
   </body>
 </html>

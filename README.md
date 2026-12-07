@@ -1,65 +1,52 @@
-# My Personal Blog - Igor Vieira
+# Igor Vieira — personal blog
 
-> This is my space to share new ideas and generally record what I may or may not need in the future.
+An Astro site for Igor’s projects and writing. The homepage shows a short introduction, recent posts, and current projects. `/blog/` lists every article by year; article URLs stay at `/blog/<post-id>/`.
 
-[![build](https://github.com/igorvieira/igorprvieira/actions/workflows/astro.yml/badge.svg)](https://github.com/igorvieira/igorprvieira/actions/workflows/astro.yml)
-![License](https://img.shields.io/badge/license-MIT-blue)
+## Design
 
+- Monospaced system font stack: `ui-monospace`, Menlo, and SF Mono; 15px body text with 1.7 line height.
+- A centered content column up to 680px wide, with dates aligned beside article titles on desktop.
+- Light theme: `#F0EEE6` background, black text, and muted gray secondary text.
+- Dark theme: `#0D0D0D` background, `#E8E8E3` text, and muted gray secondary text.
+- The theme switch keeps the existing 44×22px control and follows `prefers-color-scheme` until a choice is saved in `localStorage`.
+- On small screens, homepage dates move above post titles, archive dates stay beside titles, and project details stack vertically.
 
+## Pages and content
 
-<img src="./public//my-blog.png" width="300" height="250">
+- `/` — introduction, eight recent posts, project list, and footer links.
+- `/blog/` — all posts grouped by year, generated from the Astro `blog` content collection.
+- `/blog/<post-id>/` — article pages; existing URLs remain unchanged.
+- `/rss.xml` — RSS feed.
 
-# How to run:
+Blog titles and publication dates come from each post’s frontmatter in `src/content/blog/`. Project descriptions on the homepage use the descriptions already present in the site.
 
-```
-yarn install && yarn dev
-```
+## Run locally
 
-Content:
+Install Bun and dependencies, then start Astro’s development server:
 
-- ✅ Minimal styling
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+bun install
+bun run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Open `http://localhost:4321`.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema.
+## Build and preview
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+bun run build
+bun run preview
+```
 
-## 🧞 Commands
+The production build is written to `dist/`; the preview serves that build locally.
 
-All commands are run from the root of the project, from a terminal:
+## Project structure
 
-| Command             | Action                                           |
-| :------------------ | :----------------------------------------------- |
-| `yarn install`      | Installs dependencies                            |
-| `yarn dev`          | Starts local dev server at `localhost:3000`      |
-| `yarn build`        | Build your production site to `./dist/`          |
-| `yarn preview`      | Preview your build locally, before deploying     |
-| `yarn astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `yarn astro --help` | Get help using the Astro CLI                     |
-
-## 📚 License
-
-- [MIT License](./LICENSE.md)
+```text
+public/                 Static assets
+src/components/         Shared page components
+src/content/blog/       Markdown and MDX articles
+src/layouts/            Article layout
+src/pages/              Routes, including the homepage and /blog archive
+src/styles/global.css   Site-wide colors, typography, and responsive styles
+```
