@@ -2,14 +2,15 @@
 import ThemeIcon from "./ThemeIcon.astro";
 
 interface Props {
-  page?: "home" | "writing";
+  page?: "home" | "writing" | "article";
 }
 
 const { page = "home" } = Astro.props;
 ---
 
-<header class:list={["clean-header", page === "writing" && "clean-header--writing"]}>
+<header class:list={["clean-header", page !== "home" && "clean-header--page", page === "article" && "clean-header--article"]}>
   {page === "writing" && <a class="back-link" href="/">← igor vieira</a>}
+  {page === "article" && <a class="back-link" href="/blog/">← writing</a>}
   <ThemeIcon />
 </header>
 
@@ -19,17 +20,27 @@ const { page = "home" } = Astro.props;
     height: 0;
   }
 
-  .clean-header--writing {
-    height: auto;
+  .clean-header--page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
     margin-bottom: 28px;
   }
 
   .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--muted);
     font-size: 14px;
   }
 
   .back-link:hover {
+    color: var(--foreground);
+  }
+
+  .clean-header--article .back-link {
     color: var(--foreground);
   }
 
@@ -39,8 +50,12 @@ const { page = "home" } = Astro.props;
     right: 0;
   }
 
+  .clean-header--page :global(#themeToggle) {
+    position: static;
+  }
+
   @media (max-width: 480px) {
-    .clean-header--writing {
+    .clean-header--page {
       margin-bottom: 24px;
     }
 
